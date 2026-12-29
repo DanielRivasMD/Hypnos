@@ -1,22 +1,4 @@
-/*
-Copyright © 2025 Daniel Rivas <danielrivasmd@gmail.com>
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program. If not, see <http://www.gnu.org/licenses/>.
-*/
 package cmd
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 import (
 	"errors"
@@ -33,8 +15,6 @@ import (
 	"github.com/spf13/viper"
 	"github.com/ttacon/chalk"
 )
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 type configPaths struct {
 	config     string
@@ -53,8 +33,6 @@ var (
 	launcher configPaths
 	worker   configPaths
 )
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func HibernateLauncherCmd() *cobra.Command {
 	cmd := horus.Must(horus.Must(domovoi.GlobalDocs()).MakeCmd("hibernate-launcher", runHibernateLauncher,
@@ -76,8 +54,6 @@ func HibernateLauncherCmd() *cobra.Command {
 	return cmd
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 func HibernateWorkerCmd() *cobra.Command {
 	cmd := horus.Must(horus.Must(domovoi.GlobalDocs()).MakeCmd("hibernate-worker", runHibernateWorker))
 
@@ -94,13 +70,10 @@ func HibernateWorkerCmd() *cobra.Command {
 	return cmd
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 func preRunHibernate(cmd *cobra.Command, args []string) {
 	const op = "hypnos.hibernate.pre"
 
 	if len(args) == 1 {
-		// CONFIG MODE: pull everything from TOML
 		if rootFlags.verbose {
 			fmt.Println("Running on Config mode...")
 		}
@@ -152,7 +125,6 @@ func preRunHibernate(cmd *cobra.Command, args []string) {
 			horus.CheckErr(cmd.Flags().Set("log", launcher.log), horus.WithOp(op), horus.WithMessage("setting default --log"))
 		}
 	} else {
-		// MANUAL MODE: require explicit flags
 		if rootFlags.verbose {
 			fmt.Println("Running on Manual mode...")
 		}
@@ -188,8 +160,6 @@ func preRunHibernate(cmd *cobra.Command, args []string) {
 	}
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 func runHibernateLauncher(cmd *cobra.Command, args []string) {
 	const op = "hypnos.hibernate.launch"
 
@@ -218,8 +188,6 @@ func runHibernateLauncher(cmd *cobra.Command, args []string) {
 		chalk.Green.Color(strconv.Itoa(pid)),
 	)
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func runHibernateWorker(cmd *cobra.Command, args []string) {
 	const op = "hypnos.hibernate.work"
@@ -283,5 +251,3 @@ func runHibernateWorker(cmd *cobra.Command, args []string) {
 
 	log("Downtime %q fully complete (ran %d times)", worker.probe, count)
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////

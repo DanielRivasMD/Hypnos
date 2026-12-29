@@ -1,22 +1,4 @@
-/*
-Copyright © 2026 Daniel Rivas <danielrivasmd@gmail.com>
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program. If not, see <http://www.gnu.org/licenses/>.
-*/
 package cmd
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 import (
 	"encoding/json"
@@ -33,8 +15,6 @@ import (
 	"github.com/spf13/viper"
 )
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 type probeMeta struct {
 	Probe      string        `json:"probe"`
 	Group      string        `json:"group"`
@@ -49,9 +29,6 @@ type probeMeta struct {
 	Carbonite  bool          `json:"carbonite"`
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
-// bindFlag reads a value from a Viper config and sets the corresponding flag if not already changed
 func bindFlag(cmd *cobra.Command, flagName string, cfg *viper.Viper) {
 	const op = "cli.bindFlag"
 	flags := cmd.Flags()
@@ -111,8 +88,6 @@ func bindFlag(cmd *cobra.Command, flagName string, cfg *viper.Viper) {
 	}
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 func saveProbeMeta(meta *probeMeta) {
 	const op = "probe.saveMeta"
 
@@ -150,8 +125,6 @@ func saveProbeMeta(meta *probeMeta) {
 	)
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 func loadProbeMeta(name string) *probeMeta {
 	const op = "hypnos.loadProbeMeta"
 
@@ -184,8 +157,6 @@ func loadProbeMeta(name string) *probeMeta {
 	return &meta
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 func listProbeMetaFiles() []string {
 	var files []string
 	entries, err := os.ReadDir(configDirs.probe)
@@ -201,14 +172,10 @@ func listProbeMetaFiles() []string {
 	return files
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 func stripProbeName(metaFile string) string {
 	base := filepath.Base(metaFile)
 	return strings.TrimSuffix(base, ".json")
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func matchProbeGroup(metaFile string, group string) bool {
 	data, err := os.ReadFile(metaFile)
@@ -221,8 +188,6 @@ func matchProbeGroup(metaFile string, group string) bool {
 	}
 	return m.Group == group
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func completeProbeNames(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
 	var names []string
@@ -242,8 +207,6 @@ func completeProbeNames(cmd *cobra.Command, args []string, toComplete string) ([
 	}
 	return names, cobra.ShellCompDirectiveNoFileComp
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func completeProbeGroups(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
 	groups := make(map[string]struct{})
@@ -266,8 +229,6 @@ func completeProbeGroups(cmd *cobra.Command, args []string, toComplete string) (
 	}
 	return out, cobra.ShellCompDirectiveNoFileComp
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func completeWorkflowNames(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
 	files, err := os.ReadDir(configDirs.config)
@@ -304,5 +265,3 @@ func completeWorkflowNames(cmd *cobra.Command, args []string, toComplete string)
 	}
 	return opts, cobra.ShellCompDirectiveNoFileComp
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////

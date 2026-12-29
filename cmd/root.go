@@ -1,22 +1,4 @@
-/*
-Copyright © 2025 Daniel Rivas <danielrivasmd@gmail.com>
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program. If not, see <http://www.gnu.org/licenses/>.
-*/
 package cmd
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 import (
 	"embed"
@@ -28,12 +10,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 //go:embed docs.json
 var docsFS embed.FS
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 const (
 	APP     = "hypnos"
@@ -42,13 +20,11 @@ const (
 	EMAIL   = "danielrivasmd@gmail.com"
 )
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 var (
 	onceRoot  sync.Once
 	rootCmd   *cobra.Command
 	rootFlags struct {
-		verbose     bool
+		verbose bool
 	}
 	configDirs configDir
 )
@@ -61,8 +37,6 @@ type configDir struct {
 	probe  string
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 func InitDocs() {
 	info := domovoi.AppInfo{
 		Name:    APP,
@@ -72,8 +46,6 @@ func InitDocs() {
 	}
 	domovoi.SetGlobalDocsConfig(docsFS, info)
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func GetRootCmd() *cobra.Command {
 	onceRoot.Do(func() {
@@ -90,13 +62,9 @@ func GetRootCmd() *cobra.Command {
 	return rootCmd
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 func Execute() {
 	horus.CheckErr(GetRootCmd().Execute())
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func initConfigDirs() {
 	configDirs.home = func() string {
@@ -109,8 +77,6 @@ func initConfigDirs() {
 	configDirs.log = filepath.Join(configDirs.hypnos, "log")
 	configDirs.probe = filepath.Join(configDirs.hypnos, "probe")
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func BuildCommands() {
 	root := GetRootCmd()
@@ -125,5 +91,3 @@ func BuildCommands() {
 		ScanCmd(),
 	)
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////

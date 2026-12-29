@@ -1,22 +1,4 @@
-/*
-Copyright © 2025 Daniel Rivas <danielrivasmd@gmail.com>
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program. If not, see <http://www.gnu.org/licenses/>.
-*/
 package cmd
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 import (
 	"fmt"
@@ -26,8 +8,6 @@ import (
 	"github.com/DanielRivasMD/domovoi"
 	"github.com/DanielRivasMD/horus"
 )
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func createSubdirs(d configDir, verbose bool, op string) {
 	toCreate := []struct {
@@ -51,8 +31,6 @@ func createSubdirs(d configDir, verbose bool, op string) {
 		)
 	}
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func generateToml() string {
 	lines := []string{
@@ -83,8 +61,6 @@ func generateToml() string {
 	return strings.Join(lines, "\n") + "\n"
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 func generateConfig(example string) {
 	op := "awaken.generateConfig"
 
@@ -102,5 +78,3 @@ func generateConfig(example string) {
 
 	fmt.Printf("Example config written to %s\n", primeFlags.output)
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////

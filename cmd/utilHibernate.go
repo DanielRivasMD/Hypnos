@@ -1,22 +1,4 @@
-/*
-Copyright © 2026 Daniel Rivas <danielrivasmd@gmail.com>
-
-This program is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 3 of the License, or
-(at your option) any later version.
-
-This program is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with this program. If not, see <http://www.gnu.org/licenses/>.
-*/
 package cmd
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 import (
 	"fmt"
@@ -28,8 +10,6 @@ import (
 	"syscall"
 	"time"
 )
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func spawnProbe(meta *probeMeta) (int, error) {
 	exe, _ := os.Executable()
@@ -69,13 +49,9 @@ func spawnProbe(meta *probeMeta) (int, error) {
 	return cmd.Process.Pid, nil
 }
 
-////////////////////////////////////////////////////////////////////////////////////////////////////
-
 func runDowntime(d time.Duration, onDone func()) {
 	time.AfterFunc(d, onDone)
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func runAsDaemon(script string, logFile *os.File) error {
 	if err := syscall.Dup2(int(logFile.Fd()), 1); err != nil {
@@ -90,8 +66,6 @@ func runAsDaemon(script string, logFile *os.File) error {
 	env := os.Environ()
 	return syscall.Exec(argv[0], argv, env)
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
 
 func notify(title, msg string) error {
 	if tnPath, err := exec.LookPath("terminal-notifier"); err == nil {
@@ -118,5 +92,3 @@ func notify(title, msg string) error {
 
 	return fmt.Errorf("no macOS notifier found: install terminal-notifier or ensure osascript is in PATH")
 }
-
-////////////////////////////////////////////////////////////////////////////////////////////////////
