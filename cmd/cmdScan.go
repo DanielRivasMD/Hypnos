@@ -25,7 +25,7 @@ func runScan(cmd *cobra.Command, args []string) {
 	horus.CheckErr(err, horus.WithOp(op), horus.WithMessage("reading probe directory"))
 
 	if len(entries) == 0 {
-		fmt.Println("no probes hibernating in ~/.hypnos/meta")
+		fmt.Println("no probes hibernating in ~/.hypnos/probes")
 		return
 	}
 
