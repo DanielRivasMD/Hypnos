@@ -21,3 +21,10 @@ group = "system"
 script = "kanata --cfg $HOME/lab/dotfiles/in-situ/kanata/config.kbd"
 carbonite = true
 log = "kanata"
+
+[workflows.ollama]
+group = "system"
+script = "ollama serve"
+carbonite = true
+log = "ollama"
+probe = "ollama"
