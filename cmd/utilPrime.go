@@ -45,7 +45,7 @@ func generateToml() string {
 		"# Duration to wait before executing the script (supports 5s, 10m, 1h)",
 		"duration = \"5s\"",
 		"",
-		"# Basename for the log file (saved under ~/.hypnos/logs/<log>.log)",
+		"# Basename for the log file (saved under ~/.hypnos/log/<log>.log)",
 		"log = \"mail\"",
 		"",
 		"# Unique name for this probe instance (used for metadata and PID tracking)",
