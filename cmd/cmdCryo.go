@@ -14,19 +14,19 @@ import (
 	"github.com/ttacon/chalk"
 )
 
-var cryostasisFlags struct {
+var cryoFlags struct {
 	all   bool
 	group string
 }
 
-func CryostasisCmd() *cobra.Command {
-	cmd := horus.Must(horus.Must(domovoi.GlobalDocs()).MakeCmd("cryostasis", runCryostasis,
+func CryoCmd() *cobra.Command {
+	cmd := horus.Must(horus.Must(domovoi.GlobalDocs()).MakeCmd("cryo", runCryo,
 		domovoi.WithArgs(cobra.MaximumNArgs(1)),
 		domovoi.WithValidArgsFunction(completeProbeNames),
 	))
 
-	cmd.Flags().BoolVar(&cryostasisFlags.all, "all", false, "stasis all probes")
-	cmd.Flags().StringVar(&cryostasisFlags.group, "group", "", "stasis all probes in a specific group")
+	cmd.Flags().BoolVar(&cryoFlags.all, "all", false, "stasis all probes")
+	cmd.Flags().StringVar(&cryoFlags.group, "group", "", "stasis all probes in a specific group")
 
 	horus.CheckErr(
 		cmd.RegisterFlagCompletionFunc("group", completeProbeGroups),
@@ -37,14 +37,14 @@ func CryostasisCmd() *cobra.Command {
 	return cmd
 }
 
-func runCryostasis(cmd *cobra.Command, args []string) {
+func runCryo(cmd *cobra.Command, args []string) {
 	const op = "hypnos.stasis"
 
 	switch {
-	case cryostasisFlags.all:
+	case cryoFlags.all:
 		cryostasisAllProbes()
-	case cryostasisFlags.group != "":
-		cryostasisGroupProbes(cryostasisFlags.group)
+	case cryoFlags.group != "":
+		cryostasisGroupProbes(cryoFlags.group)
 	case len(args) == 1:
 		cryostasisProbe(args[0])
 	default:

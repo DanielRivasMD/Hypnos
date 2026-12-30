@@ -84,7 +84,7 @@ func BuildCommands() {
 		CompletionCmd(),
 		IdentityCmd(),
 
-		CryostasisCmd(),
+		CryoCmd(),
 		HibernateLauncherCmd(),
 		HibernateWorkerCmd(),
 		PrimeCmd(),

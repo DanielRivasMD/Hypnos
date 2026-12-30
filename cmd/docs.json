@@ -19,7 +19,7 @@
     "long": "Schedule downtime timers that execute scripts or send notifications after a delay. Manage background workers, persists metadata, keeps logs, and provides commands to inspect, stop, or configure timers - all stored under ~/.hypnos.",
     "example_usages": [
       [
-        "hypnos cryostasis focus"
+        "hypnos cryo focus"
       ],
       [
         "hypnos prime"
@@ -35,19 +35,19 @@
       ]
     ]
   },
-  "cryostasis": {
-    "use": "cryostasis [probe]",
+  "cryo": {
+    "use": "cryo [probe]",
     "short": "Terminate & clean up probes",
     "long": "Stops one or more downtime probes. Sends SIGTERM to each worker process, then removes its metadata and log files from ~/.hypnos/probe and ~/.hypnos/log. Supports purging a single probe, all probes, or all probes in a specific group.",
     "example_usages": [
       [
-        "hypnos cryostasis focus"
+        "hypnos cryo focus"
       ],
       [
-        "hypnos cryostasis --group deepwork"
+        "hypnos cryo --group deepwork"
       ],
       [
-        "hypnos cryostasis --all"
+        "hypnos cryo --all"
       ]
     ]
   },
