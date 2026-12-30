@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"syscall"
+	"time"
 
 	"github.com/DanielRivasMD/domovoi"
 	"github.com/DanielRivasMD/horus"
@@ -48,12 +49,12 @@ func runCryostasis(cmd *cobra.Command, args []string) {
 		cryostasisProbe(args[0])
 	default:
 		horus.CheckErr(
-			errors.New(""),
+			errors.New("missing probe or flag"),
 			horus.WithOp(op),
-			horus.WithMessage("probe / flag"),
+			horus.WithMessage("provide a probe name, or use --all / --group"),
 			horus.WithExitCode(2),
 			horus.WithFormatter(func(he *horus.Herror) string {
-				return "missing " + horus.OneLineErr(he.Message)
+				return chalk.Red.Color(he.Message)
 			}),
 		)
 	}
@@ -73,6 +74,7 @@ func cryostasisProbe(name string) {
 		}
 	} else {
 		fmt.Printf("%s sent SIGTERM to PID %d for %q\n", chalk.Green.Color("OK:"), meta.PID, name)
+		waitForProcessExit(meta.PID, 5*time.Second)
 	}
 
 	horus.CheckErr(
@@ -96,6 +98,17 @@ func cryostasisProbe(name string) {
 	)
 
 	fmt.Printf("%s stasisd probe %q\n", chalk.Green.Color("OK:"), meta.Probe)
+}
+
+func waitForProcessExit(pid int, timeout time.Duration) {
+	deadline := time.Now().Add(timeout)
+	for time.Now().Before(deadline) {
+		if err := syscall.Kill(pid, 0); err == syscall.ESRCH {
+			return
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
+	_ = syscall.Kill(pid, syscall.SIGKILL)
 }
 
 func cryostasisGroupProbes(group string) {
