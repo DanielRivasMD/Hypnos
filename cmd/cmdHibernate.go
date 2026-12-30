@@ -62,10 +62,10 @@ func HibernateWorkerCmd() *cobra.Command {
 	cmd.Flags().StringVar(&worker.log, "log", "", "log basename")
 	cmd.Flags().StringVar(&worker.script, "script", "", "shell command to execute")
 	cmd.Flags().DurationVar(&worker.duration, "duration", time.Hour, "how long to wait")
-	cmd.Flags().BoolVar(&worker.recurrent, "recurrent", false, "")
-	cmd.Flags().IntVar(&worker.iterations, "iterations", 0, "")
+	cmd.Flags().BoolVar(&worker.recurrent, "recurrent", false, "repeat timer indefinitely")
+	cmd.Flags().IntVar(&worker.iterations, "iterations", 0, "run this many times (0=unlimited if --recurrent)")
 	cmd.Flags().BoolVar(&worker.notify, "notify-only", false, "only send notification, skip script execution")
-	cmd.Flags().BoolVar(&worker.carbonite, "carbonite", false, "")
+	cmd.Flags().BoolVar(&worker.carbonite, "carbonite", false, "run script as a perpetual background process (daemon)")
 
 	return cmd
 }
@@ -106,19 +106,21 @@ func preRunHibernate(cmd *cobra.Command, args []string) {
 			)
 		}
 
-		if launcher.probe == "" {
-			launcher.probe = launcher.config
-			horus.CheckErr(cmd.Flags().Set("probe", launcher.probe), horus.WithOp(op), horus.WithMessage("setting default --probe"))
-		}
-
 		wf := foundV.Sub("workflows." + launcher.config)
 		bindFlag(cmd, "script", wf)
 		bindFlag(cmd, "probe", wf)
+		bindFlag(cmd, "group", wf)
 		bindFlag(cmd, "log", wf)
 		bindFlag(cmd, "duration", wf)
 		bindFlag(cmd, "recurrent", wf)
 		bindFlag(cmd, "iterations", wf)
+		bindFlag(cmd, "notify-only", wf)
 		bindFlag(cmd, "carbonite", wf)
+
+		if launcher.probe == "" {
+			launcher.probe = launcher.config
+			horus.CheckErr(cmd.Flags().Set("probe", launcher.probe), horus.WithOp(op), horus.WithMessage("setting default --probe"))
+		}
 
 		if !cmd.Flags().Changed("log") {
 			launcher.log = launcher.config
