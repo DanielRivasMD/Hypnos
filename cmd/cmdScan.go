@@ -30,8 +30,8 @@ func runScan(cmd *cobra.Command, args []string) {
 	}
 
 	fmt.Printf(
-		"%-20s %-15s %-6s %-20s %s\n",
-		"NAME", "GROUP", "PID", "INVOKED", "STATUS",
+		"%-20s %-15s %-6s %-20s %-25s %s\n",
+		"NAME", "GROUP", "PID", "INVOKED", "DURATION", "STATUS",
 	)
 
 	for _, e := range entries {
@@ -60,8 +60,8 @@ func runScan(cmd *cobra.Command, args []string) {
 		duration := fmt.Sprintf("%s (%s ago)", meta.Duration, age)
 
 		fmt.Printf(
-			"%-20s %-6d %-20s %-12s %s\n",
-			meta.Probe, meta.PID, invoked, duration, status,
+			"%-20s %-15s %-6d %-20s %-25s %s\n",
+			meta.Probe, meta.Group, meta.PID, invoked, duration, status,
 		)
 	}
 }
