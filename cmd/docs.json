@@ -19,7 +19,7 @@
     "long": "Schedule downtime timers that execute scripts or send notifications after a delay. Manage background workers, persists metadata, keeps logs, and provides commands to inspect, stop, or configure timers - all stored under ~/.hypnos.",
     "example_usages": [
       [
-        "hypnos cryostatis focus"
+        "hypnos cryostasis focus"
       ],
       [
         "hypnos prime"
@@ -54,13 +54,13 @@
   "prime": {
     "use": "prime",
     "short": "Create hypnos directories",
-    "long": "Initializes the Hypnos environment. Creates ~/.hypnos/{config,log,probe} and prints an example workflow configuration. Use --config-output <file> to write the example to disk.",
+    "long": "Initializes the Hypnos environment. Creates ~/.hypnos/{config,log,probe} and prints an example workflow configuration. Use --output <file> to write the example to disk.",
     "example_usages": [
       [
         "hypnos prime"
       ],
       [
-        "hypnos prime --config-output ~/.hypnos/config/example.toml"
+        "hypnos prime --output ~/.hypnos/config/example.toml"
       ]
     ]
   },

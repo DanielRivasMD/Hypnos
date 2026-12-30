@@ -17,7 +17,7 @@ duration = "1m"
 log = "break"
 
 [workflows.kanata]
-grpup = "system"
+group = "system"
 script = "kanata --cfg $HOME/lab/dotfiles/in-situ/kanata/config.kbd"
 carbonite = true
 log = "kanata"
