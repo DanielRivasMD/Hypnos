@@ -14,7 +14,7 @@ import (
 var docsFS embed.FS
 
 const (
-	APP     = "hypnos"
+	APP     = "h"
 	VERSION = "v0.1.0"
 	AUTHOR  = "Daniel Rivas"
 	EMAIL   = "danielrivasmd@gmail.com"

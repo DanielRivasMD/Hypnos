@@ -15,23 +15,23 @@
     ]
   },
   "root": {
-    "use": "hypnos",
+    "use": "h",
     "long": "Schedule downtime timers that execute scripts or send notifications after a delay. Manage background workers, persists metadata, keeps logs, and provides commands to inspect, stop, or configure timers - all stored under ~/.hypnos.",
     "example_usages": [
       [
-        "hypnos cryo focus"
+        "h cryo focus"
       ],
       [
-        "hypnos prime"
+        "h prime"
       ],
       [
-        "hypnos hibernate --probe mail --script \"open -a Mail\" --duration 5m"
+        "h hibernate --probe mail --script \"open -a Mail\" --duration 5m"
       ],
       [
-        "hypnos scan"
+        "h scan"
       ],
       [
-        "hypnos stasis mail"
+        "h stasis mail"
       ]
     ]
   },
@@ -41,13 +41,13 @@
     "long": "Stops one or more downtime probes. Sends SIGTERM to each worker process, then removes its metadata and log files from ~/.hypnos/probe and ~/.hypnos/log. Supports purging a single probe, all probes, or all probes in a specific group.",
     "example_usages": [
       [
-        "hypnos cryo focus"
+        "h cryo focus"
       ],
       [
-        "hypnos cryo --group deepwork"
+        "h cryo --group deepwork"
       ],
       [
-        "hypnos cryo --all"
+        "h cryo --all"
       ]
     ]
   },
@@ -57,10 +57,10 @@
     "long": "Initializes the Hypnos environment. Creates ~/.hypnos/{config,log,probe} and prints an example workflow configuration. Use --output <file> to write the example to disk.",
     "example_usages": [
       [
-        "hypnos prime"
+        "h prime"
       ],
       [
-        "hypnos prime --output ~/.hypnos/config/example.toml"
+        "h prime --output ~/.hypnos/config/example.toml"
       ]
     ]
   },
@@ -70,13 +70,13 @@
     "long": "Schedules a downtime timer. All flags can be provided manually, or passed a workflow name to load defaults from ~/.hypnos/config/*.toml. The launcher spawns a hidden worker process that sleeps for the specified duration, optionally executes a script, sends a notification, and repeats based on --iterations or --recurrent. Metadata is saved under ~/.hypnos/probe.",
     "example_usages": [
       [
-        "hypnos hibernate --probe focus --script \"say 'Done'\" --duration 25m"
+        "h hibernate --probe focus --script \"say 'Done'\" --duration 25m"
       ],
       [
-        "hypnos hibernate deep-focus"
+        "h hibernate deep-focus"
       ],
       [
-        "hypnos hibernate --probe backup --script \"/usr/local/bin/backup.sh\" --duration 1h --recurrent"
+        "h hibernate --probe backup --script \"/usr/local/bin/backup.sh\" --duration 1h --recurrent"
       ]
     ]
   },
@@ -91,10 +91,10 @@
     "long": "Lists all active or completed probes. Reads metadata from ~/.hypnos/probe/*.json and checks each PID to determine whether the worker is running, stopped, or dead. Outputs a table with probe name, group, PID, invocation time, duration, and status.",
     "example_usages": [
       [
-        "hypnos scan"
+        "h scan"
       ],
       [
-        "hypnos scan --verbose"
+        "h scan --verbose"
       ]
     ]
   }
